@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skincare Guide — Glow Guid</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Glow Guid</a>
+  <div class="nav-links">
+    <a href="theory.html">← All Guides</a>
+  </div>
+</nav>
+
+<div class="theory-detail-page">
+
+  <a href="theory.html" class="back-link">← Back to Learning Hub</a>
+
+  <div class="detail-header">
+    <p class="hero-eyebrow" id="category-label">Skincare Guide</p>
+    <h1 id="title">—</h1>
+  </div>
+
+  <div id="detail-content"></div>
+
+</div>
+
+<script>
+const type = localStorage.getItem('theoryType') || 'cleanser'
+
+const data = {
+  cleanser: {
+    title: 'Cleanser',
+    category: 'Step 01 — Cleanse',
+    what: 'A cleanser removes dirt, excess oil, sweat, makeup, and environmental pollutants that accumulate on your skin throughout the day. It resets your skin to a clean baseline so that products applied afterwards can absorb properly.',
+    science: 'Cleansers contain surfactants — molecules with a water-loving (hydrophilic) head and an oil-loving (lipophilic) tail. They surround oil and dirt particles, allowing them to be rinsed away with water. Foaming cleansers typically contain more surfactants and are more stripping; cream or gel cleansers are gentler.',
+    tips: [
+      'Cleanse twice daily — morning and evening',
+      'Use lukewarm water; hot water strips your barrier',
+      'Massage gently for 30–60 seconds, do not scrub',
+      'Always follow with moisturiser to restore hydration',
+      'If skin feels tight after cleansing, your cleanser may be too harsh'
+    ],
+    byType: {
+      oily: 'Foaming or gel cleansers help control excess sebum. Look for salicylic acid (BHA) which penetrates pores.',
+      dry: 'Cream or oil cleansers that do not strip the skin. Look for glycerin, hyaluronic acid, or ceramides.',
+      sensitive: 'Fragrance-free, minimal-ingredient cleansers. Micellar water is a great gentle option.'
+    }
+  },
+  serum: {
+    title: 'Serum',
+    category: 'Step 02 — Treatment',
+    what: 'Serums are lightweight, fast-absorbing formulas with a high concentration of active ingredients. Unlike moisturisers, they are designed to penetrate deeply and target specific skin concerns like pigmentation, fine lines, dehydration, or acne.',
+    science: 'Serums have smaller molecular weight than moisturisers, allowing actives to reach deeper skin layers. Common actives: Vitamin C (antioxidant, brightening), Niacinamide (oil-control, barrier repair), Hyaluronic Acid (hydration), Retinol (cell turnover, anti-ageing), Centella Asiatica (calming).',
+    tips: [
+      'Apply after cleanser, before moisturiser',
+      'Use only 2–4 drops — a little goes a long way',
+      'Pat gently, do not rub, to avoid pilling',
+      'Do not layer too many actives — less is more',
+      'Vitamin C goes in the morning; Retinol at night'
+    ],
+    byType: {
+      oily: 'Niacinamide (controls oil, minimises pores) or Salicylic Acid serum for breakouts.',
+      dry: 'Hyaluronic Acid serum to attract and hold moisture. Layer under moisturiser on damp skin.',
+      sensitive: 'Centella Asiatica, Panthenol, or Allantoin — all calming and barrier-supportive.'
+    }
+  },
+  moisturizer: {
+    title: 'Moisturiser',
+    category: 'Step 03 — Hydrate',
+    what: 'Moisturisers maintain and restore your skin\'s hydration by delivering water to the skin, trapping it in, and reinforcing your skin barrier. Even oily skin needs moisturiser — skipping it can cause your skin to overproduce oil.',
+    science: 'Moisturisers work through three mechanisms: Humectants (like glycerin, hyaluronic acid) attract water from the environment. Emollients (like squalane, fatty acids) soften and smooth the skin. Occlusives (like shea butter, petrolatum) create a seal to prevent moisture loss (TEWL).',
+    tips: [
+      'Apply to slightly damp skin for better absorption',
+      'Never skip moisturiser — even if you have oily skin',
+      'Morning and night routines can use different moisturisers',
+      'Check for ceramides to support your skin barrier',
+      'If moisturiser pills, let serum dry for 60 seconds first'
+    ],
+    byType: {
+      oily: 'Lightweight gel or water-cream formulas. Look for "non-comedogenic" on the label.',
+      dry: 'Rich cream or balm formulas with shea butter, ceramides, or squalane.',
+      sensitive: 'Fragrance-free formulas with ceramides and minimal ingredients. CeraVe or La Roche-Posay style.'
+    }
+  },
+  sunscreen: {
+    title: 'Sunscreen',
+    category: 'Step 04 — Protect',
+    what: 'Sunscreen is the single most evidence-backed anti-ageing and skin-health product available. It protects against UV radiation which causes sunburn, premature ageing, hyperpigmentation, and skin cancer. It should be worn every single day — indoors and outdoors.',
+    science: 'UV radiation has two key types: UVA (ages the skin, penetrates glass) and UVB (burns the skin). SPF measures protection against UVB only. For full protection, choose "broad-spectrum" SPF 30+. Chemical filters (like avobenzone) absorb UV. Mineral filters (zinc oxide, titanium dioxide) physically reflect UV.',
+    tips: [
+      'Apply 15 minutes before sun exposure',
+      'Use a shot-glass amount for your face and neck',
+      'Reapply every 2 hours if outdoors or sweating',
+      'SPF in foundation is not sufficient on its own',
+      'Wear sunscreen indoors — UVA penetrates windows'
+    ],
+    byType: {
+      oily: 'Matte or fluid SPF formulas. Korean sunscreens often feel lighter. Look for "sebum-control".',
+      dry: 'Hydrating sunscreens with added moisturising ingredients like glycerin or hyaluronic acid.',
+      sensitive: 'Mineral (zinc oxide) sunscreens are gentler and less likely to cause reactions.'
+    }
+  }
+}
+
+const item = data[type] || data.cleanser
+
+document.getElementById('title').textContent = item.title
+document.getElementById('category-label').textContent = item.category
+
+document.getElementById('detail-content').innerHTML = `
+  <div class="detail-section">
+    <h2>What is it?</h2>
+    <p>${item.what}</p>
+  </div>
+
+  <div class="detail-section">
+    <h2>The Science</h2>
+    <p>${item.science}</p>
+  </div>
+
+  <div class="detail-section">
+    <h2>For Your Skin Type</h2>
+    <div class="skin-type-tips">
+      <div class="tip-card">
+        <h4>Oily Skin</h4>
+        <p>${item.byType.oily}</p>
+      </div>
+      <div class="tip-card">
+        <h4>Dry Skin</h4>
+        <p>${item.byType.dry}</p>
+      </div>
+      <div class="tip-card">
+        <h4>Sensitive Skin</h4>
+        <p>${item.byType.sensitive}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pro-tips">
+    <h3>Pro Tips</h3>
+    <ul>
+      ${item.tips.map(t => `<li>${t}</li>`).join('')}
+    </ul>
+  </div>
+
+  <div style="margin-top:48px; display:flex; gap:16px; flex-wrap:wrap;">
+    <a href="theory.html" class="btn btn-outline">← All Guides</a>
+    <a href="quiz.html" class="btn btn-primary">Take Skin Quiz →</a>
+  </div>
+`
+</script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Analysis — Glow Guid</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Glow Guid</a>
+  <div class="nav-links">
+    <a href="theory.html">Learn</a>
+  </div>
+</nav>
+
+<div class="quiz-page">
+
+  <div class="quiz-header">
+    <p class="hero-eyebrow">Step 1 of 1</p>
+    <h1>Your Skin Analysis</h1>
+    <p>Answer honestly for the most accurate results. Takes about 2 minutes.</p>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+  </div>
+
+  <div id="quiz-form">
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-number">Question 01</div>
+      <p>How does your skin feel a few hours after washing (no products applied)?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q1" value="oily"> Shiny and greasy</label>
+        <label class="option-label"><input type="radio" name="q1" value="dry"> Tight and flaky</label>
+        <label class="option-label"><input type="radio" name="q1" value="combo"> Oily in T-zone, dry elsewhere</label>
+        <label class="option-label"><input type="radio" name="q1" value="normal"> Comfortable and balanced</label>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-number">Question 02</div>
+      <p>How often do you get acne or breakouts?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q2" value="frequent"> Very often (weekly)</label>
+        <label class="option-label"><input type="radio" name="q2" value="sometimes"> Sometimes (monthly)</label>
+        <label class="option-label"><input type="radio" name="q2" value="rarely"> Rarely</label>
+        <label class="option-label"><input type="radio" name="q2" value="never"> Never</label>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-number">Question 03</div>
+      <p>How visible are your pores?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q3" value="large"> Very visible / large</label>
+        <label class="option-label"><input type="radio" name="q3" value="medium"> Slightly visible</label>
+        <label class="option-label"><input type="radio" name="q3" value="small"> Barely visible</label>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-number">Question 04</div>
+      <p>Does your skin react to new products (redness, burning, itching)?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q4" value="often"> Almost always</label>
+        <label class="option-label"><input type="radio" name="q4" value="sometimes"> Sometimes</label>
+        <label class="option-label"><input type="radio" name="q4" value="rarely"> Rarely</label>
+        <label class="option-label"><input type="radio" name="q4" value="never"> Never</label>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-number">Question 05</div>
+      <p>Do you have blackheads or whiteheads?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q5" value="many"> Yes, frequently</label>
+        <label class="option-label"><input type="radio" name="q5" value="some"> A few</label>
+        <label class="option-label"><input type="radio" name="q5" value="none"> No</label>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-number">Question 06</div>
+      <p>How does your skin look by midday?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q6" value="shiny"> Very oily / shiny all over</label>
+        <label class="option-label"><input type="radio" name="q6" value="tzone"> Oily only in T-zone</label>
+        <label class="option-label"><input type="radio" name="q6" value="dull"> Dull or tight</label>
+        <label class="option-label"><input type="radio" name="q6" value="same"> Same as morning</label>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-number">Question 07</div>
+      <p>Does your skin feel dry or tight after showering?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q7" value="always"> Always, very tight</label>
+        <label class="option-label"><input type="radio" name="q7" value="sometimes"> Sometimes</label>
+        <label class="option-label"><input type="radio" name="q7" value="never"> Never</label>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-number">Question 08</div>
+      <p>Do you notice redness or uneven skin tone?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q8" value="yes"> Yes, frequently</label>
+        <label class="option-label"><input type="radio" name="q8" value="sometimes"> Occasionally</label>
+        <label class="option-label"><input type="radio" name="q8" value="no"> No</label>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-number">Question 09</div>
+      <p>Do you have dark spots, hyperpigmentation, or uneven skin tone?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q9" value="many"> Yes, noticeably</label>
+        <label class="option-label"><input type="radio" name="q9" value="few"> A few spots</label>
+        <label class="option-label"><input type="radio" name="q9" value="no"> No</label>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card">
+      <div class="q-number">Question 10</div>
+      <p>How often do you wear SPF / sunscreen?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q10" value="daily"> Every day</label>
+        <label class="option-label"><input type="radio" name="q10" value="sometimes"> Sometimes</label>
+        <label class="option-label"><input type="radio" name="q10" value="never"> Rarely or never</label>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card">
+      <div class="q-number">Question 11</div>
+      <p>Do you have fine lines, wrinkles, or signs of ageing?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q11" value="yes"> Yes, noticeable</label>
+        <label class="option-label"><input type="radio" name="q11" value="starting"> Just starting to appear</label>
+        <label class="option-label"><input type="radio" name="q11" value="no"> Not yet</label>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-card">
+      <div class="q-number">Question 12</div>
+      <p>What is your skin's main concern right now?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q12" value="acne"> Acne / breakouts</label>
+        <label class="option-label"><input type="radio" name="q12" value="dryness"> Dryness / flaking</label>
+        <label class="option-label"><input type="radio" name="q12" value="pigmentation"> Dark spots / uneven tone</label>
+        <label class="option-label"><input type="radio" name="q12" value="ageing"> Anti-ageing</label>
+        <label class="option-label"><input type="radio" name="q12" value="oiliness"> Oiliness / shine</label>
+        <label class="option-label"><input type="radio" name="q12" value="sensitivity"> Redness / sensitivity</label>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-card">
+      <div class="q-number">Question 13</div>
+      <p>How would you describe your current skincare routine?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q13" value="none"> I have no routine</label>
+        <label class="option-label"><input type="radio" name="q13" value="basic"> Just cleanser / water</label>
+        <label class="option-label"><input type="radio" name="q13" value="moderate"> Cleanser + moisturiser</label>
+        <label class="option-label"><input type="radio" name="q13" value="full"> Full routine (serum, SPF etc.)</label>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-card">
+      <div class="q-number">Question 14</div>
+      <p>What product are you most interested in?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="product" value="Cleanser"> Cleanser / Face Wash</label>
+        <label class="option-label"><input type="radio" name="product" value="Serum"> Serum / Treatment</label>
+        <label class="option-label"><input type="radio" name="product" value="Moisturizer"> Moisturiser</label>
+        <label class="option-label"><input type="radio" name="product" value="Sunscreen"> Sunscreen / SPF</label>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-card">
+      <div class="q-number">Question 15</div>
+      <p>What is your age range?</p>
+      <div class="options-grid">
+        <label class="option-label"><input type="radio" name="q15" value="teen"> Under 20</label>
+        <label class="option-label"><input type="radio" name="q15" value="20s"> 20 – 29</label>
+        <label class="option-label"><input type="radio" name="q15" value="30s"> 30 – 39</label>
+        <label class="option-label"><input type="radio" name="q15" value="40plus"> 40+</label>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="quiz-submit">
+    <button class="btn btn-primary" onclick="analyzeSkin()">Analyse My Skin →</button>
+    <p class="quiz-error" id="quiz-error">⚠ Please answer all questions before continuing.</p>
+  </div>
+
+</div>
+
+<script src="quiz.js"></script>
+</body>
+</html>

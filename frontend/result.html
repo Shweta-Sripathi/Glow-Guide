@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Skin Report — Glow Guid</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Glow Guid</a>
+  <div class="nav-links">
+    <a href="quiz.html">Retake Quiz</a>
+    <a href="theory.html">Learn</a>
+  </div>
+</nav>
+
+<div class="result-page">
+
+  <p class="hero-eyebrow" style="margin-bottom:8px;">Your personalised report</p>
+  <h1 class="section-title">Skin Analysis Results</h1>
+  <p class="section-sub">Based on your answers, here's everything you need to know about your skin.</p>
+
+  <div class="skin-report">
+
+    <div class="skin-type-card">
+      <div>
+        <p class="skin-type-label">Skin Type</p>
+        <p class="skin-type-name" id="skinTypeDisplay">—</p>
+      </div>
+      <div>
+        <p class="skin-type-label" style="margin-bottom:12px;">Your Concerns</p>
+        <div class="skin-tags" id="concernTags"></div>
+      </div>
+    </div>
+
+    <div class="skin-desc-card">
+      <h3>About Your Skin</h3>
+      <p id="description"></p>
+
+      <h3 style="margin-top:24px; font-size:18px; font-family:'DM Sans',sans-serif; font-weight:500;">Recommended Routine</h3>
+      <div class="routine-steps" id="routineSteps"></div>
+
+      <div style="margin-top:28px;">
+        <a href="theory.html" class="btn btn-outline" style="font-size:12px; padding:12px 24px;">
+          Learn About Skincare →
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Recommended Products</h2>
+  <p class="section-sub" id="productSubtitle">Finding the best products for your skin...</p>
+
+  <div class="products-grid" id="products">
+    <div class="loading-state" style="grid-column:1/-1">
+      <div class="spinner"></div>
+      <p>Loading recommendations...</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const skin = localStorage.getItem('skinType') || 'normal'
+const category = localStorage.getItem('category') || 'Cleanser'
+const concerns = JSON.parse(localStorage.getItem('concerns') || '[]')
+
+// ── Display skin type
+document.getElementById('skinTypeDisplay').textContent =
+  skin.charAt(0).toUpperCase() + skin.slice(1)
+
+// ── Display concern tags
+const tagsEl = document.getElementById('concernTags')
+concerns.forEach(c => {
+  const tag = document.createElement('span')
+  tag.className = 'skin-tag'
+  tag.textContent = c
+  tagsEl.appendChild(tag)
+})
+
+// ── Description & routine
+const skinData = {
+  oily: {
+    desc: 'Your skin produces excess sebum, which can lead to enlarged pores, shine, and breakouts. The key is balancing oil production without stripping your skin — over-cleansing can make oiliness worse. Look for lightweight, non-comedogenic formulas.',
+    routine: ['Cleanser', 'Toner', 'Lightweight Serum', 'Oil-free Moisturiser', 'Matte SPF']
+  },
+  dry: {
+    desc: 'Your skin lacks sufficient moisture and lipids, leading to tightness, flakiness, and a dull appearance. Focus on restoring your skin barrier with rich, nourishing ingredients like ceramides, hyaluronic acid, and shea butter.',
+    routine: ['Gentle Cleanser', 'Hydrating Toner', 'Hyaluronic Serum', 'Rich Moisturiser', 'Hydrating SPF']
+  },
+  sensitive: {
+    desc: 'Your skin reacts easily to products and environmental triggers, causing redness, irritation, or burning. Prioritise fragrance-free, minimal-ingredient formulas. Patch test everything and introduce new products one at a time.',
+    routine: ['Gentle Cleanser', 'Calming Toner', 'Centella Serum', 'Barrier Moisturiser', 'Mineral SPF']
+  },
+  combo: {
+    desc: 'Your skin is a mix — typically oily in the T-zone (forehead, nose, chin) and normal to dry on the cheeks. You may need to use different products on different areas, or choose balanced formulas that hydrate without adding shine.',
+    routine: ['Balancing Cleanser', 'Hydrating Toner', 'Niacinamide Serum', 'Lightweight Moisturiser', 'SPF']
+  },
+  normal: {
+    desc: 'You have well-balanced skin — not too oily, not too dry. Lucky you! The goal is maintenance: a consistent routine with quality ingredients will keep your skin healthy, protected, and glowing for years to come.',
+    routine: ['Cleanser', 'Vitamin C Serum', 'Moisturiser', 'SPF']
+  }
+}
+
+const data = skinData[skin] || skinData.normal
+document.getElementById('description').textContent = data.desc
+
+const routineEl = document.getElementById('routineSteps')
+data.routine.forEach((step, i) => {
+  routineEl.innerHTML += `
+    <div class="routine-step">
+      <span class="step-num">${i + 1}</span>
+      <span>${step}</span>
+    </div>
+  `
+})
+
+// ── Product subtitle
+document.getElementById('productSubtitle').textContent =
+  `${category} recommendations for ${skin} skin`
+
+// ── Fetch products
+fetch(`http://localhost:5000/products?skin=${skin}&category=${encodeURIComponent(category)}`)
+  .then(res => res.json())
+  .then(products => {
+    const container = document.getElementById('products')
+    container.innerHTML = ''
+
+    if (!products || products.length === 0) {
+      container.innerHTML = `
+        <div class="no-products">
+          <p style="font-size:36px;">🧴</p>
+          <p>No products found for <strong>${skin}</strong> skin + <strong>${category}</strong>.</p>
+          <p style="margin-top:8px;">Try <a href="quiz.html" style="color:var(--accent)">retaking the quiz</a> and choosing a different product type.</p>
+        </div>
+      `
+      return
+    }
+
+    products.forEach(p => {
+      container.innerHTML += `
+        <div class="product-card">
+          <img src="${p.image_url || 'https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=400'}"
+               alt="${p.product_name}"
+               onerror="this.src='https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=400'">
+          <div class="product-info">
+            <p class="product-category">${p.category || category}</p>
+            <p class="product-name">${p.product_name}</p>
+            <div class="product-footer">
+              <span class="product-price">₹${p.price}</span>
+              <a href="${p.product_link}" target="_blank" class="product-buy">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      `
+    })
+  })
+  .catch(() => {
+    document.getElementById('products').innerHTML = `
+      <div class="no-products">
+        <p style="font-size:36px;">⚠️</p>
+        <p>Could not load products — is your server running?</p>
+        <p style="margin-top:8px; font-size:13px; color:var(--muted)">Make sure your backend is running on port 5000.</p>
+      </div>
+    `
+  })
+</script>
+
+</body>
+</html>

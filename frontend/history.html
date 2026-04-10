@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Skin History — Glow Guid</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-top: 8px;
+}
+
+.history-table th {
+  background: var(--deep);
+  color: var(--cream);
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.history-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--deep);
+  vertical-align: middle;
+}
+
+.history-table tr:last-child td {
+  border-bottom: none;
+}
+
+.history-table tr:hover td {
+  background: rgba(232,196,176,0.08);
+}
+
+.skin-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: capitalize;
+}
+
+.skin-oily    { background: #fef3e2; color: #a16207; }
+.skin-dry     { background: #eff6ff; color: #1e40af; }
+.skin-sensitive { background: #fdf2f8; color: #9d174d; }
+.skin-combo   { background: #f0fdf4; color: #166534; }
+.skin-normal  { background: #f0fdf4; color: #166534; }
+
+.category-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.date-text {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80px 40px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.empty-icon { font-size: 48px; margin-bottom: 16px; }
+
+.empty-state h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  margin-bottom: 8px;
+  color: var(--deep);
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px;
+  text-align: center;
+}
+
+.stat-card .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-card .label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.not-logged-in {
+  text-align: center;
+  padding: 100px 40px;
+}
+
+.not-logged-in h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 300;
+  margin-bottom: 12px;
+}
+
+.not-logged-in p {
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Glow Guid</a>
+  <div class="nav-links">
+    <a href="quiz.html">Skin Quiz</a>
+    <a href="theory.html">Learn</a>
+    <a href="history.html" style="color:var(--accent);">History</a>
+    <span id="nav-user"></span>
+  </div>
+</nav>
+
+<div class="result-page" id="main-content">
+
+  <!-- Not logged in state -->
+  <div id="not-logged-in" class="not-logged-in" style="display:none;">
+    <div style="font-size:48px;margin-bottom:20px;">🔒</div>
+    <h2>Sign in to see your history</h2>
+    <p>Your skin analysis history is saved to your account. Please sign in to view it.</p>
+    <a href="login.html" class="btn btn-primary">Sign In →</a>
+  </div>
+
+  <!-- Logged in state -->
+  <div id="logged-in-content" style="display:none;">
+    <p class="hero-eyebrow" style="margin-bottom:8px;">Your journey</p>
+    <h1 class="section-title" id="page-title">My Skin History</h1>
+    <p class="section-sub" id="page-sub">Loading your analysis history...</p>
+
+    <!-- Stats -->
+    <div class="stats-row" id="stats-row" style="display:none;">
+      <div class="stat-card">
+        <div class="num" id="stat-total">0</div>
+        <div class="label">Total Analyses</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="stat-type">—</div>
+        <div class="label">Most Common Skin Type</div>
+      </div>
+      <div class="stat-card">
+        <div class="num" id="stat-product">—</div>
+        <div class="label">Most Searched Category</div>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loading-state" class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading your history...</p>
+    </div>
+
+    <!-- History table -->
+    <div id="history-container" style="display:none;"></div>
+
+    <!-- CTA after history shown -->
+    <div id="history-cta" style="display:none; margin-top:32px; display:flex; gap:12px; flex-wrap:wrap;">
+      <a href="quiz.html" class="btn btn-primary">Take New Quiz →</a>
+      <a href="index.html" class="btn btn-outline">Back to Home</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const API = "http://localhost:5000"
+
+const userEmail = localStorage.getItem("userEmail")
+const userName = localStorage.getItem("userName")
+
+// ── Auth check ──
+if (!userEmail) {
+  document.getElementById("not-logged-in").style.display = "block"
+} else {
+  document.getElementById("logged-in-content").style.display = "block"
+  document.getElementById("nav-user").innerHTML =
+    `<span style="font-size:13px;color:var(--muted);">${userName || userEmail}</span>`
+
+  document.getElementById("page-title").textContent = userName
+    ? userName + "'s Skin History"
+    : "My Skin History"
+
+  loadHistory()
+}
+
+function loadHistory() {
+  fetch(`${API}/history?email=${encodeURIComponent(userEmail)}`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("loading-state").style.display = "none"
+
+      if (!data || data.length === 0) {
+        // No history yet
+        document.getElementById("page-sub").textContent =
+          "You haven't taken a skin quiz yet. Take your first one below!"
+        document.getElementById("history-container").style.display = "block"
+        document.getElementById("history-container").innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🧴</div>
+            <h3>No analyses yet</h3>
+            <p>Take your first skin quiz to see your personalised results here.</p>
+            <a href="quiz.html" class="btn btn-primary">Take the Skin Quiz →</a>
+          </div>
+        `
+        return
+      }
+
+      // ── Compute stats ──
+      const total = data.length
+      document.getElementById("page-sub").textContent =
+        `${total} skin ${total === 1 ? "analysis" : "analyses"} on record for ${userEmail}`
+
+      const typeCounts = {}
+      const catCounts = {}
+      data.forEach(row => {
+        typeCounts[row.result_type] = (typeCounts[row.result_type] || 0) + 1
+        catCounts[row.category_searched] = (catCounts[row.category_searched] || 0) + 1
+      })
+
+      const topType = Object.entries(typeCounts).sort((a,b) => b[1]-a[1])[0][0]
+      const topCat  = Object.entries(catCounts).sort((a,b) => b[1]-a[1])[0][0]
+
+      document.getElementById("stat-total").textContent = total
+      document.getElementById("stat-type").textContent = capitalise(topType)
+      document.getElementById("stat-product").textContent = topCat
+
+      document.getElementById("stats-row").style.display = "grid"
+
+      // ── Build table ──
+      let rows = data.map((row, i) => {
+        const date = new Date(row.created_at)
+        const dateStr = date.toLocaleDateString("en-IN", {
+          day: "numeric", month: "short", year: "numeric"
+        })
+        const timeStr = date.toLocaleTimeString("en-IN", {
+          hour: "2-digit", minute: "2-digit"
+        })
+
+        return `
+          <tr>
+            <td style="color:var(--muted);font-size:13px;">${total - i}</td>
+            <td>
+              <span class="skin-badge skin-${row.result_type}">
+                ${capitalise(row.result_type)}
+              </span>
+            </td>
+            <td>
+              <span class="category-chip">${row.category_searched}</span>
+            </td>
+            <td class="date-text">${dateStr} · ${timeStr}</td>
+            <td>
+              <a href="quiz.html" style="font-size:12px;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);font-weight:500;">
+                Retake →
+              </a>
+            </td>
+          </tr>
+        `
+      }).join('')
+
+      document.getElementById("history-container").style.display = "block"
+      document.getElementById("history-container").innerHTML = `
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Skin Type</th>
+              <th>Product Searched</th>
+              <th>Date & Time</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `
+
+      document.getElementById("history-cta").style.display = "flex"
+    })
+    .catch(err => {
+      console.log(err)
+      document.getElementById("loading-state").style.display = "none"
+      document.getElementById("history-container").style.display = "block"
+      document.getElementById("page-sub").textContent = "Could not load history."
+      document.getElementById("history-container").innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">⚠️</div>
+          <h3>Server not reachable</h3>
+          <p>Make sure your backend is running on port 5000 and try again.</p>
+          <a href="index.html" class="btn btn-outline" style="margin-top:8px;">Go Home</a>
+        </div>
+      `
+    })
+}
+
+function capitalise(str) {
+  if (!str) return "—"
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}
+</script>
+
+</body>
+</html>

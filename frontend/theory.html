@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skincare Learning Hub — Glow Guid</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Glow Guid</a>
+  <div class="nav-links">
+    <a href="quiz.html">Skin Quiz</a>
+  </div>
+</nav>
+
+<div class="theory-page">
+
+  <p class="hero-eyebrow">Knowledge is skincare</p>
+  <h1 class="section-title">Skincare Learning Hub</h1>
+  <p class="section-sub">Understand what you're putting on your skin and why it works.</p>
+
+  <div class="theory-grid">
+
+    <div class="theory-card" onclick="openPage('cleanser')">
+      <span class="theory-arrow">↗</span>
+      <div class="theory-card-icon">🧼</div>
+      <h3>Cleanser</h3>
+      <p>The foundation of every routine. Learn how surfactants work and how to choose the right formula for your skin type.</p>
+    </div>
+
+    <div class="theory-card" onclick="openPage('serum')">
+      <span class="theory-arrow">↗</span>
+      <div class="theory-card-icon">💧</div>
+      <h3>Serum</h3>
+      <p>High-potency actives in lightweight formulas. Discover Vitamin C, Niacinamide, Retinol, and when to use them.</p>
+    </div>
+
+    <div class="theory-card" onclick="openPage('moisturizer')">
+      <span class="theory-arrow">↗</span>
+      <div class="theory-card-icon">🫧</div>
+      <h3>Moisturiser</h3>
+      <p>Understand humectants, emollients, and occlusives — the trio that keeps your skin barrier healthy and hydrated.</p>
+    </div>
+
+    <div class="theory-card" onclick="openPage('sunscreen')">
+      <span class="theory-arrow">↗</span>
+      <div class="theory-card-icon">☀️</div>
+      <h3>Sunscreen</h3>
+      <p>The single most important anti-ageing product. Learn UVA vs UVB, SPF numbers, chemical vs mineral filters.</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function openPage(type) {
+  localStorage.setItem('theoryType', type)
+  window.location.href = 'theory-detail.html'
+}
+</script>
+
+</body>
+</html>

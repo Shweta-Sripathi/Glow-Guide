@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Guid — Skincare Made Smart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Glow Guid</a>
+  <div class="nav-links">
+    <a href="quiz.html">Skin Quiz</a>
+    <a href="theory.html">Learn</a>
+    <span id="nav-history" style="display:none"><a href="history.html">History</a></span>
+    <span id="nav-auth"></span>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Personalised Skincare</p>
+    <h1>Know your skin.<br><em>Love</em> your routine.</h1>
+    <p>Answer a few questions and we'll analyse your skin type, identify your concerns, and recommend products that actually work for you.</p>
+
+    <div id="hero-cta-guest">
+      <a href="login.html" class="btn btn-primary">Get Your Skin Analysis →</a>
+    </div>
+
+    <div id="hero-cta-user" style="display:none; flex-direction:column; gap:16px; align-items:flex-start;">
+      <p id="welcome-msg" style="font-size:14px; color:var(--muted); margin-bottom:4px;"></p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="quiz.html" class="btn btn-primary">Take Skin Quiz →</a>
+        <a href="history.html" class="btn btn-outline">View My History</a>
+        <a href="theory.html" class="btn btn-ghost" style="padding:16px 0;">Learn Skincare</a>
+      </div>
+      <button onclick="logout()" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;padding:0;margin-top:4px;text-decoration:underline;">Sign out</button>
+    </div>
+  </div>
+
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900" alt="Skincare">
+  </div>
+</div>
+
+<div id="feature-section" style="display:none; max-width:1100px; margin:0 auto; padding:0 60px 80px;">
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+    <a href="quiz.html" style="text-decoration:none;">
+      <div class="theory-card">
+        <span class="theory-arrow">↗</span>
+        <div class="theory-card-icon">🧴</div>
+        <h3>Skin Quiz</h3>
+        <p>15 questions to analyse your skin type and recommend the right products.</p>
+      </div>
+    </a>
+    <a href="theory.html" style="text-decoration:none;">
+      <div class="theory-card">
+        <span class="theory-arrow">↗</span>
+        <div class="theory-card-icon">📖</div>
+        <h3>Learn</h3>
+        <p>Understand cleansers, serums, moisturisers and sunscreen — the science explained.</p>
+      </div>
+    </a>
+    <a href="history.html" style="text-decoration:none;">
+      <div class="theory-card">
+        <span class="theory-arrow">↗</span>
+        <div class="theory-card-icon">📋</div>
+        <h3>My History</h3>
+        <p>View all your past skin analyses and track how your skin profile changes over time.</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- ─── SUPPORT SECTION ─── -->
+<section style="background:var(--deep); color:var(--cream); padding:80px 60px; margin-top:40px;">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <div style="display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:60px; align-items:start;">
+
+      <!-- Brand blurb -->
+      <div>
+        <p style="font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; margin-bottom:16px; line-height:1.2;">
+          Glow Guid ✨
+        </p>
+        <p style="font-size:14px; color:rgba(250,246,241,0.55); line-height:1.8; max-width:300px;">
+          Skincare made simple and smart. We help you understand your skin and find products that actually work for your unique skin type.
+        </p>
+        <!-- Social icons row -->
+        <div style="display:flex; gap:14px; margin-top:28px;">
+          <a href="https://instagram.com/glowguid" target="_blank" title="Instagram"
+             style="width:38px;height:38px;border:1px solid rgba(250,246,241,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--cream);font-size:16px;transition:border-color 0.2s;"
+             onmouseover="this.style.borderColor='var(--blush)'" onmouseout="this.style.borderColor='rgba(250,246,241,0.2)'">
+            &#xe800;
+            <!-- fallback text icon -->
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+          <a href="mailto:support@glowguid.com" title="Email"
+             style="width:38px;height:38px;border:1px solid rgba(250,246,241,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--cream);font-size:16px;transition:border-color 0.2s;"
+             onmouseover="this.style.borderColor='var(--blush)'" onmouseout="this.style.borderColor='rgba(250,246,241,0.2)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/>
+            </svg>
+          </a>
+          <a href="tel:+919876543210" title="Phone"
+             style="width:38px;height:38px;border:1px solid rgba(250,246,241,0.2);border-radius:2px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--cream);font-size:16px;transition:border-color 0.2s;"
+             onmouseover="this.style.borderColor='var(--blush)'" onmouseout="this.style.borderColor='rgba(250,246,241,0.2)'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <p style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--blush); font-weight:500; margin-bottom:20px;">Quick Links</p>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <a href="index.html"   style="font-size:14px; color:rgba(250,246,241,0.65); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='rgba(250,246,241,0.65)'">Home</a>
+          <a href="quiz.html"    style="font-size:14px; color:rgba(250,246,241,0.65); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='rgba(250,246,241,0.65)'">Skin Quiz</a>
+          <a href="theory.html"  style="font-size:14px; color:rgba(250,246,241,0.65); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='rgba(250,246,241,0.65)'">Learn Skincare</a>
+          <a href="history.html" style="font-size:14px; color:rgba(250,246,241,0.65); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='rgba(250,246,241,0.65)'">My History</a>
+          <a href="login.html"   style="font-size:14px; color:rgba(250,246,241,0.65); text-decoration:none; transition:color 0.2s;" onmouseover="this.style.color='var(--cream)'" onmouseout="this.style.color='rgba(250,246,241,0.65)'">Sign In</a>
+        </div>
+      </div>
+
+      <!-- Contact / Support -->
+      <div>
+        <p style="font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--blush); font-weight:500; margin-bottom:20px;">Get Support</p>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="margin-top:2px; opacity:0.5; flex-shrink:0;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/>
+              </svg>
+            </span>
+            <div>
+              <p style="font-size:11px; color:rgba(250,246,241,0.4); letter-spacing:0.5px; margin-bottom:3px;">Email Us</p>
+              <a href="mailto:support@glowguid.com" style="font-size:14px; color:var(--cream); text-decoration:none; transition:color 0.2s;"
+                 onmouseover="this.style.color='var(--blush)'" onmouseout="this.style.color='var(--cream)'">
+                support@glowguid.com
+              </a>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="margin-top:2px; opacity:0.5; flex-shrink:0;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8.1 9.9a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/>
+              </svg>
+            </span>
+            <div>
+              <p style="font-size:11px; color:rgba(250,246,241,0.4); letter-spacing:0.5px; margin-bottom:3px;">Call Us</p>
+              <a href="tel:+919876543210" style="font-size:14px; color:var(--cream); text-decoration:none; transition:color 0.2s;"
+                 onmouseover="this.style.color='var(--blush)'" onmouseout="this.style.color='var(--cream)'">
+                +91 98765 43210
+              </a>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="margin-top:2px; opacity:0.5; flex-shrink:0;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <p style="font-size:11px; color:rgba(250,246,241,0.4); letter-spacing:0.5px; margin-bottom:3px;">Instagram</p>
+              <a href="https://instagram.com/glowguid" target="_blank" style="font-size:14px; color:var(--cream); text-decoration:none; transition:color 0.2s;"
+                 onmouseover="this.style.color='var(--blush)'" onmouseout="this.style.color='var(--cream)'">
+                @glowguid
+              </a>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <span style="margin-top:2px; opacity:0.5; flex-shrink:0;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+              </svg>
+            </span>
+            <div>
+              <p style="font-size:11px; color:rgba(250,246,241,0.4); letter-spacing:0.5px; margin-bottom:3px;">Support Hours</p>
+              <p style="font-size:14px; color:var(--cream);">Mon – Sat, 9 AM – 6 PM IST</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Divider + copyright -->
+    <div style="border-top:1px solid rgba(250,246,241,0.1); margin-top:56px; padding-top:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <p style="font-size:12px; color:rgba(250,246,241,0.35);">© 2025 Glow Guid. All rights reserved.</p>
+      <p style="font-size:12px; color:rgba(250,246,241,0.35);">Made with 💛 for better skin</p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function logout() {
+  localStorage.removeItem("user")
+  localStorage.removeItem("userEmail")
+  localStorage.removeItem("userName")
+  window.location.reload()
+}
+
+const userEmail = localStorage.getItem("userEmail")
+const userName = localStorage.getItem("userName")
+
+if (userEmail) {
+  document.getElementById("hero-cta-guest").style.display = "none"
+  document.getElementById("hero-cta-user").style.display = "flex"
+  document.getElementById("nav-history").style.display = "inline"
+  document.getElementById("feature-section").style.display = "block"
+  document.getElementById("welcome-msg").textContent = "Welcome back, " + (userName || userEmail) + " 👋"
+  document.getElementById("nav-auth").innerHTML = `<span style="font-size:13px;color:var(--muted);">${userName || userEmail}</span>`
+} else {
+  document.getElementById("nav-auth").innerHTML = `<a href="login.html">Sign In</a>`
+}
+</script>
+</body>
+</html>
